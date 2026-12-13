@@ -1,0 +1,5 @@
+form figura  (descrizione generata da 'acam esporta': non si modifica, il disegno del form resta nel .arb)
+  Caption = wait
+  Width = 102
+  Height = 53.25
+  ESC  (ICommandButton) dentro figura  caption='ESC'  pos 0,0 dim 90x24
