@@ -42,11 +42,11 @@ Public Function readInfo(InfoDir As String, ByRef INFO As drwINFO)
         INFO.Xoff = Replace(extractBetween(A(i), " OX = ", " OY = "), ",", ".")
         INFO.Yoff = Replace(extractAfter(A(i), " OY = "), ",", ".")
     ElseIf InStr(A(i), "FILTRO") <> 0 Then
-        INFO.FILTER(0) = CDbl(Replace(extractBetween(A(i), "dX = ", " dY = "), ".", ","))
-        INFO.FILTER(1) = CDbl(Replace(extractBetween(A(i), "dY = ", " dZ = "), ".", ","))
-        INFO.FILTER(2) = CDbl(Replace(extractBetween(A(i), "dZ = ", " dARC = "), ".", ","))
-        INFO.FILTER(3) = CDbl(Replace(extractBetween(A(i), "dARC = ", " dANG = "), ".", ","))
-        INFO.FILTER(4) = CDbl(Replace(extractAfter(A(i), "dANG = "), ".", ","))
+        INFO.FILTER(0) = str2dou(extractBetween(A(i), "dX = ", " dY = "))
+        INFO.FILTER(1) = str2dou(extractBetween(A(i), "dY = ", " dZ = "))
+        INFO.FILTER(2) = str2dou(extractBetween(A(i), "dZ = ", " dARC = "))
+        INFO.FILTER(3) = str2dou(extractBetween(A(i), "dARC = ", " dANG = "))
+        INFO.FILTER(4) = str2dou(extractAfter(A(i), "dANG = "))
     End If
   Next
 End Function
@@ -370,16 +370,6 @@ Public Function FV(ByRef drw As Drawing, line As String, ByRef NOMUT As String, 
     MD.DrillTap
     lastlav = 0
 End Function
-'-------------------info fresa velocità-------------------------------------------------'
-Public Function infofresa(NOMUT As String, utensili() As String, ByRef S As Double, ByRef VF As Double)
-    For i = 0 To UBound(utensili()) - 10
-        If InStr(utensili(i + 8), NOMUT) Then
-            S = str2dou(extractBetween(utensili(i + 5), "VELROT=", " VELMAX="))
-            VF = str2dou(extractAfter(utensili(i + 10), "VF="))
-            Exit Function
-        End If
-    Next i
-End Function
 '-----------getDia-------------------------------------------------------------'
 Public Function DIA(TN As String, utensili() As String) As Double
     'punte
@@ -418,13 +408,4 @@ Public Function comunica(PANEL_X As String, PANEL_Y As String, PANEL_Z As String
     App.SetPostUserVariable "XOFFSET", Xoff
     App.SetPostUserVariable "YOFFSET", Yoff
     App.SetPostUserVariable "DIST_REF", TRG
-End Function
-'-------stampo B su file.PAN--------------------------------------------------'
-Public Function esporta(apri As String, B() As String)
-    Dim Pout As Integer: Pout = FreeFile()
-    Open apri For Output As #Pout
-    For i = 0 To UBound(B)
-        Print #Pout, B(i)
-    Next
-    Close #Pout
 End Function

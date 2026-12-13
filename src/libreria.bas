@@ -32,7 +32,8 @@ Public Function extractBetween(ByVal strMain As String, str1 As String, str2 As 
     extractBetween = Mid(strMain, i, j - i)
     Exit Function
 errhandler:
-    MsgBox "errore"
+    'dato mancante: la macro si ferma, ma dice cosa cercava e dove
+    MsgBox "Non trovo '" & str1 & "' ... '" & str2 & "' in:" & vbNewLine & strMain, vbExclamation
     End
 End Function
 '--------------------extractAfter-----------------------------------------------------'
@@ -45,29 +46,14 @@ Public Function extractAfter(ByVal strMain As String, str As String) As String
     extractAfter = Right(strMain, Len(strMain) - i)
     Exit Function
 errhandler:
-    MsgBox "errore"
+    'dato mancante: la macro si ferma, ma dice cosa cercava e dove
+    MsgBox "Non trovo '" & str & "' in:" & vbNewLine & strMain, vbExclamation
     End
 End Function
-'----------------------num2str (ons cifre fisse dopo virgola)--------------------------'
-Public Function num2str(num As Double, dec As Integer) As String
-    num2str = Replace(CStr(Round(num, dec)), ",", ".")
-    Dim tmp As Integer: tmp = Len(Split(num2str & ".", ".")(1))
-    While tmp < dec
-        If tmp = 0 Then
-            num2str = num2str + ".0"
-        Else
-            num2str = num2str + "0"
-        End If
-        tmp = tmp + 1
-    Wend
-End Function
 '------------------------str2dou--------------------------------------------------------'
-Public Function str2dou(num As String) As Double
-    str2dou = CDbl(Replace(num, ".", ","))
-End Function
-'------------------------str2int--------------------------------------------------------'
-Public Function str2int(num As String) As Integer
-    str2int = CInt(Replace(num, ".", ","))
+Public Function str2dou(ByVal num As String) As Double
+    ' numero scritto con la virgola o con il punto, qualunque siano le impostazioni di Windows
+    str2dou = Val(Replace(Trim$(num), ",", "."))
 End Function
 '----------------isnum(check se numero e sostituisce virgola)---------------------------'
 Public Function isnum(X As String) As Boolean
